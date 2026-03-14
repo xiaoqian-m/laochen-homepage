@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>老陈｜技术主管 / 全栈开发 / 架构落地</title>
+    <meta
+      name="description"
+      content="老陈，偏结果导向的技术主管 / 全栈开发，擅长架构设计、方案落地、复杂排障与团队推进。"
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="./favicon.ico" sizes="any" />
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: rgba(15, 23, 42, 0.82);
+        --line: rgba(148, 163, 184, 0.22);
+        --text: #e5eefb;
+        --muted: #97a6ba;
+        --strong: #ffffff;
+        --accent: #60a5fa;
+        --accent-2: #22c55e;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(96, 165, 250, 0.16), transparent 30%),
+          radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 26%),
+          linear-gradient(180deg, #0a0f1d 0%, #0b1020 45%, #0a0d18 100%);
+        min-height: 100vh;
+      }
+      a { color: inherit; }
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+      .hero {
+        padding: 88px 0 56px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 28px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+      }
+      .hero-main {
+        padding: 40px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(96, 165, 250, 0.28);
+        color: #bfd7ff;
+        background: rgba(96, 165, 250, 0.08);
+        font-size: 13px;
+      }
+      h1 {
+        margin: 18px 0 16px;
+        font-size: clamp(38px, 6vw, 64px);
+        line-height: 1.05;
+        color: var(--strong);
+        letter-spacing: -0.03em;
+      }
+      .lead {
+        margin: 0;
+        max-width: 780px;
+        font-size: 18px;
+        color: var(--muted);
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 144px;
+        padding: 13px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        text-decoration: none;
+        transition: 0.2s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary {
+        color: #06111f;
+        background: linear-gradient(135deg, #93c5fd, #60a5fa);
+        border-color: transparent;
+        font-weight: 700;
+      }
+      .btn-secondary { color: var(--text); background: rgba(255,255,255,0.03); }
+      .hero-side {
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .stat {
+        padding: 18px 18px 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255,255,255,0.02);
+      }
+      .stat strong {
+        display: block;
+        font-size: 30px;
+        color: var(--strong);
+        margin-bottom: 6px;
+      }
+      section { padding: 8px 0 24px; }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.2;
+        color: var(--strong);
+      }
+      .section-note { color: var(--muted); }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .panel { padding: 24px; }
+      .panel h3 {
+        margin: 0 0 12px;
+        font-size: 20px;
+        color: var(--strong);
+      }
+      .panel p, .panel li { color: var(--muted); }
+      .panel ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+      .timeline-item {
+        padding: 24px;
+        border-left: 3px solid rgba(96, 165, 250, 0.55);
+      }
+      .timeline-item .meta {
+        color: #bfd7ff;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .quote {
+        padding: 28px;
+        font-size: 20px;
+        color: var(--strong);
+      }
+      footer {
+        padding: 28px 0 56px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @media (max-width: 920px) {
+        .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+        .hero { padding-top: 48px; }
+        .hero-main, .hero-side, .panel, .timeline-item, .quote { padding: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-grid">
+          <div class="card hero-main">
+            <div class="eyebrow">老陈 / develop / 结果导向型技术负责人</div>
+            <h1>技术主管、全栈开发、架构落地。</h1>
+            <p class="lead">
+              我做的事很直接：把需求拆清楚，把方案定下来，把系统做稳，把问题处理掉。<br />
+              覆盖前后端、基础设施、工程体系与复杂排障，擅长在不理想的现实条件里，把项目推进到可上线、可维护、可交付。
+            </p>
+            <div class="cta">
+              <a class="btn btn-primary" href="https://github.com/xiaoqian-m/laochen-homepage" target="_blank" rel="noreferrer">查看仓库</a>
+              <a class="btn btn-secondary" href="mailto:hello@laochen.dev">联系我</a>
+            </div>
+          </div>
+          <aside class="card hero-side">
+            <div class="stat">
+              <strong>全栈</strong>
+              前端、后端、接口、脚本、部署，能独立闭环。
+            </div>
+            <div class="stat">
+              <strong>架构落地</strong>
+              不停在 PPT，重视约束、成本、迁移与长期维护。
+            </div>
+            <div class="stat">
+              <strong>排障推进</strong>
+              线上问题、脏系统、历史包袱，我习惯先止血，再定位，再收口。
+            </div>
+          </aside>
+        </div>
+      </header>
+
+      <main>
+        <section>
+          <div class="section-head">
+            <h2>我能扛的事</h2>
+            <div class="section-note">偏复杂场景，不偏空话。</div>
+          </div>
+          <div class="grid-3">
+            <article class="card panel">
+              <h3>技术管理</h3>
+              <ul>
+                <li>需求拆解、里程碑设计、风险前置</li>
+                <li>研发节奏推进与跨角色协同</li>
+                <li>代码质量、交付标准、故障复盘机制</li>
+              </ul>
+            </article>
+            <article class="card panel">
+              <h3>全栈开发</h3>
+              <ul>
+                <li>Web 应用、管理后台、接口服务、自动化脚本</li>
+                <li>Node.js / TypeScript / Python / SQL / Linux</li>
+                <li>工程化、CI/CD、部署与运行维护</li>
+              </ul>
+            </article>
+            <article class="card panel">
+              <h3>架构与救火</h3>
+              <ul>
+                <li>系统重构、性能瓶颈、依赖治理</li>
+                <li>线上故障定位、链路梳理、根因分析</li>
+                <li>从临时可用走到稳定可持续</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h2>工作方式</h2>
+            <div class="section-note">先把事情做成，再把系统做对。</div>
+          </div>
+          <div class="timeline">
+            <div class="card timeline-item">
+              <div class="meta">01 / 先收敛问题</div>
+              先明确目标、边界、限制条件和真正卡住的点，避免团队在模糊语义里空转。
+            </div>
+            <div class="card timeline-item">
+              <div class="meta">02 / 方案必须能落地</div>
+              方案设计会一起考虑数据结构、部署方式、灰度路径、回滚手段、维护成本，不做脱离现场的理想架构。
+            </div>
+            <div class="card timeline-item">
+              <div class="meta">03 / 出问题时先止血</div>
+              线上故障先恢复服务，再补日志、拉链路、找根因，最后把机制补齐，避免同类问题重复发生。
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h2>一句话概括</h2>
+            <div class="section-note mono">develop / laochen</div>
+          </div>
+          <div class="card quote">
+            我不是来“参与一下研发流程”的，我是来把事情真正推进到上线并稳定运行的。
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div>© 老陈 · 技术主管 / 全栈开发 / 架构落地</div>
+      </footer>
+    </div>
+  </body>
+</html>
